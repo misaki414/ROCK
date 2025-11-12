@@ -61,7 +61,7 @@ group :test do
   gem "selenium-webdriver"
 end
 gem 'devise'
-gem 'carrierwave' , '~> 1.3' ,  '>= 1.3.1'
+gem 'carrierwave' , '~> 2.2'
 gem 'cloudinary'
 gem 'dotenv-rails'
 gem 'sassc-rails'
