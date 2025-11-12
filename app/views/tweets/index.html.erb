@@ -1,0 +1,57 @@
+<!-- app/views/tweets/index.html.erb -->
+
+<h3>投稿を検索</h3>
+<%= form_tag tweets_path, method: :get do %>
+  <%= text_field_tag :search %>
+  <%= submit_tag '検索する'  %>
+<% end %>
+
+<%= link_to "新規投稿へ", new_tweet_path %>
+
+<div class="tweets-container">
+  <% @tweets.each do |t| %>
+    <div class="tweet">
+      <p><%= t.artist %></p>
+      <p><%= t.song %></p>
+      <p><%= t.content %></p>
+      <%= link_to "詳細へ", tweet_path(t) %> |
+      <%= link_to "編集する", edit_tweet_path(t) %> |
+      <%= link_to "削除する", tweet_path(t), method: :delete, data: { confirm: "削除しますか？" } %>
+     </div>  
+
+      <% if t.image.present? %>
+        <%= image_tag t.image.url, size: "250x200" %>
+      <% end %>
+
+      <%# コメント一覧 %>
+      <% if t.comments.any? %>
+        <div class="comments">
+          <% t.comments.each do |comment| %>
+            <p><%= comment.user&.name || "名無し" %>：<%= comment.content %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% if user_signed_in? %>
+        <% if current_user.already_liked?(t) %>
+          <% like = t.likes.find_by(user_id: current_user.id) %>
+          <%= link_to "いいねを取り消す (#{t.likes.count})", tweet_like_path(t, like), data: { turbo_method: :delete } %>
+        <% else %>
+          <%= link_to "いいね (#{t.likes.count})", tweet_likes_path(t), data: { turbo_method: :post } %>
+        <% end %>
+      <% else %>
+        <p>いいね数: <%= t.likes.count %></p>
+      <% end %>
+
+      <p><%= t.created_at.strftime("%Y-%m-%d %H:%M:%S") %></p>
+
+      <%= link_to "詳細へ", tweet_path(t) %> |
+      <%= link_to "編集する", edit_tweet_path(t) %> |
+      <%= link_to "削除する", tweet_path(t), method: :delete, data: { confirm: "削除しますか？" } %>
+
+      <% if t.user&.image.attached? %>
+        <%= image_tag t.user.image, size: '250x200' %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

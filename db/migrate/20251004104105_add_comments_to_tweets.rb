@@ -1,0 +1,5 @@
+class AddCommentsToTweets < ActiveRecord::Migration[7.2]
+  def change
+    add_column :tweets, :comments, :string
+  end
+end
